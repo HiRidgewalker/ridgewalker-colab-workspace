@@ -10,6 +10,8 @@ dependencies = [
 
 [project.optional-dependencies]
 gpu = [
+    # FlashInfer 即时编译时，NVCC 和运行时头文件需与 PyTorch 的 cu130 匹配。
+    "cuda-toolkit[cccl,nvcc]==13.0.*",
     "torch",
     "torchaudio",
     "torchvision",
