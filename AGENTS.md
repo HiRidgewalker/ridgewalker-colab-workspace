@@ -32,21 +32,19 @@
   /content/drive/MyDrive/ridgewalker-colab-workspace/
   ├── models/       # 模型权重、配置、检查点，对应 MODELS_DIR
   ├── data/         # 数据集及输入文件，对应 DATA_DIR
-  ├── outputs/      # 推理结果、日志及导出文件，对应 OUTPUTS_DIR
-  └── .cache/uv/    # 可选：uv 缓存目录（UV_CACHE_DIR），用于跨运行时加速恢复环境
+  └── outputs/      # 推理结果、日志及导出文件，对应 OUTPUTS_DIR
   ```
 
 - 新代码优先基于上述路径变量或 `pathlib.Path` 构建路径，避免依赖脚本或单元格执行前的当前目录。
-- `/content` 下挂载目录以外的位置仅用于代码副本、虚拟环境（`.venv`）及编译缓存等临时文件；需要跨运行时保留的模型、数据和结果必须保存到 Drive 工作目录。
+- `/content` 下挂载目录以外的位置用于代码副本、虚拟环境（`.venv`）、`uv` 缓存及编译缓存等临时文件；需要跨运行时保留的模型、数据和结果必须保存到 Drive 工作目录。
 - 本地项目与 Google Drive 目录不会因挂载自动同步；代码同步统一通过 Git（本地 `git push`，远程 Colab 终端 `git pull`）完成。
 - 本地工具目录与软链接（如 `.agents/`、`.claude/`、`hiduck`）以及大文件目录（`models/`、`data/`、`outputs/`）均不上传 GitHub。
 
 ## 依赖管理（uv）
 
 - 统一使用 `uv` 管理项目依赖、Python 版本和虚拟环境，不再手工维护 `runtime_packages/` 目录或散落的 wheel 清单。
-- 依赖声明写在 `pyproject.toml`，通过 `uv.lock` 锁定版本；依赖变更使用 `uv add` / `uv remove` / `uv lock`，环境安装与恢复使用 `uv sync`，运行脚本优先使用 `uv run`。
-- 虚拟环境（`.venv`）放在 Colab 本地临时盘（如 `/content/ridgewalker-colab-workspace/.venv`），避免直接放在 Google Drive 上导致性能退化或硬链接问题。
-- 如需跨运行时复用下载缓存，可将环境变量 `UV_CACHE_DIR` 指向 `/content/drive/MyDrive/ridgewalker-colab-workspace/.cache/uv`，切换运行时后通过 `uv sync --frozen`（或按需 `--offline`）快速重建环境。
+- 依赖声明写在 `pyproject.toml`，通过 `uv.lock` 锁定版本；依赖变更使用 `uv add` / `uv remove` / `uv lock`，环境安装与恢复使用 `uv sync --frozen`，运行脚本优先使用 `uv run`。
+- 虚拟环境（`.venv`）与 `uv` 缓存（默认 `~/.cache/uv`）均放在 Colab 本地临时盘，**禁止**将 `.venv` 或 `UV_CACHE_DIR` 直接指向 Google Drive FUSE（Drive FUSE 不支持缓存锁文件持久化，会报 `Operation not permitted`）。
 - 涉及 PyTorch / CUDA 相关依赖时，在 `pyproject.toml` 中通过 `uv` 的显式 index / extra 配置指定目标 CUDA 后端，避免自动解析出 CPU-only 包。
 
 ## Colab 与 VS Code
@@ -58,9 +56,9 @@
 
 ## CPU 优先与 GPU 使用
 
-- 默认在 Colab CPU 运行时完成模型下载、文件校验、依赖解析与锁文件生成（`uv lock` / 预热 `uv` 缓存）及日志分析；只有 CUDA 验证、模型加载、预热和推理阶段才需要分配 GPU。
+- 默认在 Colab CPU 运行时完成模型下载、文件校验、依赖解析与锁文件生成（`uv lock`）及日志分析；只有 CUDA 验证、模型加载、预热和推理阶段才需要分配 GPU。
 - CPU 准备代码不得导入 torch/vLLM、调用 CUDA 或要求存在 GPU。
-- 跨运行时需要的模型、数据、结果及可选 `uv` 缓存存放到 Drive；代码仓库、`.venv`、可选模型副本和编译缓存放在 `/content` 临时盘，切换运行时后快速恢复。
+- 跨运行时需要的模型、数据和结果存放到 Drive；代码仓库、`.venv`、`uv` 缓存、可选模型副本和编译缓存放在 `/content` 临时盘，切换运行时后通过 `git clone` 与 `uv sync --frozen` 快速恢复。
 - GPU 启动流程不自动重新下载模型；依赖优先按 `uv.lock` 与缓存恢复，发现模型缺失或 Python/平台不匹配时，提示回 CPU 阶段处理。
 - 默认退出手动聊天时停止本项目服务。停止进程不等于释放 Colab GPU 分配，结束使用后还需断开/删除 GPU 运行时或切回 CPU。
 
