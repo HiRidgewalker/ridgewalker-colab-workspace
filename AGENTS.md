@@ -4,7 +4,7 @@
 
 - 本项目用于通过 VS Code（Colab 扩展）远程连接 Google Colab，运行 Python、Notebook 及模型相关代码。
 - 默认使用中文沟通，说明和注释优先使用中文；文件名、变量名使用清晰的英文名称。
-- 环境初始化入口为项目根目录的 `setup_workspace.py`，校验 Google Drive 挂载并初始化持久化目录。
+- 远程开机与挂载入口为 `notebooks/colab_bootstrap.ipynb`（用于通过 VS Code Colab 扩展分配 Server 并挂载 Google Drive，之后切入 `Colab: Terminal` 执行脚本）；持久化目录初始化入口为 `setup_workspace.py`。
 - Qwen4 工作流先阅读 `src/qwen4_fp8/README.md`，按 `CPU_PREPARE.md` 和 `GPU_RUN.md` 执行 CLI 与 Python 命令；主要 Python 入口为 `prepare.py`、`serve.py`、`chat.py`。
 
 ## 工作目录与持久化
@@ -22,7 +22,8 @@
   ├── uv.lock                    # uv 依赖锁文件
   ├── setup_workspace.py         # Drive 挂载校验与持久化目录初始化入口
   ├── src/                       # Python 源码及模块，对应 SRC_DIR
-  └── notebooks/                 # 后续 Notebook，对应 NOTEBOOKS_DIR
+  └── notebooks/
+      └── colab_bootstrap.ipynb # VS Code 分配 Colab Server 与挂载 Drive 的极简入口
   ```
 
 - Google Drive 持久化目录结构（不入 Git，由 `WORKSPACE_DIR` 指向）：

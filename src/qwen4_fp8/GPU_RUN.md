@@ -2,9 +2,12 @@
 
 本阶段在 **Colab A100 40GB GPU 运行时**执行。前提是已完成 [CPU_PREPARE.md](CPU_PREPARE.md) 中的模型下载与校验；GPU 启动流程**不会**自动重新下载模型。
 
-## 1. 挂载 Drive 并拉取最新代码
+## 1. 启动 A100 GPU Server、挂载 Drive 并打开远程终端
 
-切换运行时后 `/content` 会重置，请先挂载 Google Drive，然后拉取代码仓库：
+切换运行时后 `/content` 会重置：
+1. 在 VS Code 打开 `notebooks/colab_bootstrap.ipynb`，点击右上角 **Select Kernel → Colab → New Colab Server**，选择 **A100 40GB GPU** 运行时。
+2. 运行挂载单元格确认 `/content/drive/MyDrive` 就绪。
+3. 按 `Cmd + Shift + P` 执行 **`Colab: Terminal`** 打开该 GPU Server 的远程终端，然后拉取代码仓库：
 
 ```bash
 if [ ! -d /content/ridgewalker-colab-workspace ]; then

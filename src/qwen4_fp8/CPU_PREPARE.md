@@ -2,9 +2,11 @@
 
 本阶段仅在 **Colab CPU 运行时**执行，不挂载 GPU、不安装 `torch`/`vllm`，避免消耗 A100 计算单元。
 
-## 1. 挂载 Google Drive
+## 1. 启动 CPU Server、挂载 Drive 并打开远程终端
 
-请先在 Colab 网页端侧边栏点击「挂载云端硬盘」（或在当前运行时任一单元格执行 `from google.colab import drive; drive.mount("/content/drive")`），确保 `/content/drive/MyDrive` 已就绪。
+1. 在 VS Code 打开 `notebooks/colab_bootstrap.ipynb`，点击右上角 **Select Kernel → Colab → New Colab Server**，选择 **CPU** 运行时。
+2. 运行其中的挂载单元格，确认输出 `Google Drive 已就绪：/content/drive/MyDrive`。
+3. 按 `Cmd + Shift + P` 执行 **`Colab: Terminal`** 打开该 CPU Server 的远程终端，在终端中执行下方步骤。
 
 ## 2. 拉取代码并初始化持久化目录
 
