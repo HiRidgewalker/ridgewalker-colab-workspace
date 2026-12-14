@@ -25,6 +25,9 @@ exec uv run --locked --extra gpu vllm serve "$model_dir" \
     --host 127.0.0.1 \
     --port 8000 \
     --language-model-only \
+    --enable-auto-tool-choice \
+    --tool-call-parser qwen3_coder \
+    --reasoning-parser qwen3 \
     --max-model-len 4096 \
     --max-num-seqs 1 \
     --gpu-memory-utilization 0.93 \
