@@ -5,7 +5,7 @@
 - 本项目用于通过 VS Code（Colab 扩展）远程连接 Google Colab，运行 Python、Notebook 及模型相关代码。
 - 默认使用中文沟通，说明和注释优先使用中文；文件名、变量名使用清晰的英文名称。
 - 环境初始化入口为项目根目录的 `setup_workspace.py`，校验 Google Drive 挂载并初始化持久化目录。
-- Qwen4 工作流先阅读 `src/qwen4_fp8/README.md`，按 `CPU_PREPARE.md` 和 `GPU_RUN.md` 执行 CLI 与 Python 命令；主要 Python 入口为 `prepare.py`、`serve.py`、`chat.py`。`01_qwen4_fp8_vllm_chat.ipynb` 仅保留索引。
+- Qwen4 工作流先阅读 `src/qwen4_fp8/README.md`，按 `CPU_PREPARE.md` 和 `GPU_RUN.md` 执行 CLI 与 Python 命令；主要 Python 入口为 `prepare.py`、`serve.py`、`chat.py`。
 
 ## 工作目录与持久化
 
