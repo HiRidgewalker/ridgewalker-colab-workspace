@@ -7,7 +7,7 @@ hiduck
 models/
 data/
 outputs/
-runtime_packages/
+.cache/
 
 # 密钥与环境变量
 .env

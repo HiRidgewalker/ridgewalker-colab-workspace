@@ -1,0 +1,9 @@
+[project]
+name = "ridgewalker-colab-workspace"
+version = "0.1.0"
+description = "Google Colab workspace managed with Git and uv"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.uv]
+package = false
