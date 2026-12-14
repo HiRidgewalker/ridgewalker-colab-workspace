@@ -1,0 +1,31 @@
+[project]
+name = "qwen3-8-27b-awq-int4"
+version = "0.1.0"
+description = "在 Colab 下载并使用 vLLM 部署 Qwen3.8-27B-AWQ-INT4"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "huggingface-hub>=1.30.0",
+    "tqdm>=4.67.1",
+]
+
+[project.optional-dependencies]
+gpu = [
+    "torch",
+    "torchaudio",
+    "torchvision",
+    "vllm>=0.26.0",
+]
+
+[tool.uv]
+package = false
+environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu130" }
+torchaudio = { index = "pytorch-cu130" }
+torchvision = { index = "pytorch-cu130" }

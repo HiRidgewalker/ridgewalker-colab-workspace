@@ -1,0 +1,6 @@
+{
+    "markdown.styles": [
+        // 自定义 markdown preview 风格
+        ".vscode/markdown-preview.css"
+    ]
+}
